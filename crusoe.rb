@@ -5,42 +5,57 @@
 class Crusoe < Formula
   desc "Software to manage carbon negative computing infrastructure running on Crusoe Cloud"
   homepage "https://crusoecloud.com/"
-  version "1.2.0"
+  version "1.3.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/crusoecloud/cli/releases/download/v1.2.0/crusoe_Darwin_x86_64.tar.gz"
-      sha256 "32699ae96244efa047f41ff79888067f479e59c59664932792ab093384e17187"
+      url "https://github.com/crusoecloud/cli/releases/download/v1.3.0/crusoe_Darwin_x86_64.tar.gz"
+      sha256 "b71193d6353fbdaed55a6d52231b94827c675f68c9e76fb19eecbd41cd6d125c"
 
       define_method(:install) do
         bin.install "crusoe"
+        bash_completion.install "completions/crusoe.bash" => "crusoe"
+        zsh_completion.install "completions/crusoe.zsh" => "_crusoe"
+        fish_completion.install "completions/crusoe.fish"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/crusoecloud/cli/releases/download/v1.2.0/crusoe_Darwin_arm64.tar.gz"
-      sha256 "9a1fdfb01d31ce9e8fa54c6b370a1469942e56d16a5d47b9b82b2d51c0d502ca"
+      url "https://github.com/crusoecloud/cli/releases/download/v1.3.0/crusoe_Darwin_arm64.tar.gz"
+      sha256 "233f851bd8c3d5626bf280ff6194701f06e81305e0cb36de67906d953b54302b"
 
       define_method(:install) do
         bin.install "crusoe"
+        bash_completion.install "completions/crusoe.bash" => "crusoe"
+        zsh_completion.install "completions/crusoe.zsh" => "_crusoe"
+        fish_completion.install "completions/crusoe.fish"
       end
     end
   end
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/crusoecloud/cli/releases/download/v1.2.0/crusoe_Linux_x86_64.tar.gz"
-      sha256 "6be2e1b3cb87b5a0101115c79507579dc57cbcddc2e7bdd3bd308252fa0b157a"
+      url "https://github.com/crusoecloud/cli/releases/download/v1.3.0/crusoe_Linux_x86_64.tar.gz"
+      sha256 "1c74040d3039d1d5859f0accb5f8a4d04792800047b05e020edf29bd44c29f08"
       define_method(:install) do
         bin.install "crusoe"
+        bash_completion.install "completions/crusoe.bash" => "crusoe"
+        zsh_completion.install "completions/crusoe.zsh" => "_crusoe"
+        fish_completion.install "completions/crusoe.fish"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/crusoecloud/cli/releases/download/v1.2.0/crusoe_Linux_arm64.tar.gz"
-      sha256 "9ee1454b3b2e9879e1bf50b98d7ccd6a7df258073abd342cbe7cc1ffd69f495b"
+      url "https://github.com/crusoecloud/cli/releases/download/v1.3.0/crusoe_Linux_arm64.tar.gz"
+      sha256 "1b2f421370bf2623ba283712660e43a40c63dc30aed8ad42db71264e21015a3a"
       define_method(:install) do
         bin.install "crusoe"
+        bash_completion.install "completions/crusoe.bash" => "crusoe"
+        zsh_completion.install "completions/crusoe.zsh" => "_crusoe"
+        fish_completion.install "completions/crusoe.fish"
       end
     end
   end
+
+  link_overwrite "etc/bash_completion.d/crusoe"
+  link_overwrite "share/zsh/site-functions/_crusoe"
 end
